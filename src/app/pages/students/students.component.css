@@ -1,0 +1,228 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.filter-field {
+  width: 300px;
+  margin: 0 !important;
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background: var(--surface);
+    border-radius: 8px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: 44px;
+  }
+
+  mat-icon {
+    color: var(--text-secondary);
+    margin-right: 8px;
+  }
+}
+
+button[mat-flat-button] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  padding: 0 16px !important;
+  height: 40px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  h2 {
+    font-size: 20px;
+    width: 100%;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  button {
+    flex: 1;
+    min-width: 120px;
+    padding: 8px 12px !important;
+    font-size: 13px;
+  }
+
+  button .material-icons {
+    font-size: 18px;
+  }
+
+  mat-form-field {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .card {
+    border-radius: 8px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding: 8px 4px !important;
+  }
+
+  .mat-column-actions {
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 8px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  button {
+    padding: 6px 10px !important;
+    font-size: 12px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  .mat-mdc-icon-button {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+  }
+
+  .mat-mdc-icon-button .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 16px color-mix(in oklab, var(--app-primary) 15%, transparent);
+  }
+}
+
+table {
+  background: var(--surface);
+
+  thead {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--app-primary) 10%, transparent), color-mix(in oklab, var(--app-accent) 8%, transparent));
+    border-bottom: 2px solid color-mix(in oklab, var(--app-primary) 20%, var(--border-color));
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 16px 12px !important;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  td {
+    white-space: nowrap;
+    padding: 12px !important;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+    color: var(--text-primary);
+    font-size: 14px;
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--app-primary) 6%, transparent);
+    }
+  }
+}
+
+button[mat-icon-button] {
+  padding: 8px !important;
+  min-width: auto !important;
+
+  &[color="primary"] {
+    &:hover {
+      background-color: color-mix(in oklab, var(--app-primary) 15%, transparent);
+    }
+  }
+
+  &[color="warn"] {
+    &:hover {
+      background-color: color-mix(in oklab, #ff4444 15%, transparent);
+    }
+  }
+}
+
+mat-paginator {
+  background: color-mix(in oklab, var(--surface) 98%, var(--app-primary));
+  border-top: 1px solid color-mix(in oklab, var(--app-primary) 15%, var(--border-color));
+
+  ::ng-deep .mat-mdc-select-value-text {
+    display: inline !important;
+    color: var(--on-surface) !important;
+    -webkit-text-fill-color: var(--on-surface) !important;
+  }
+
+  ::ng-deep .mat-mdc-select-min-line {
+    display: inline !important;
+  }
+}
+
+div[style*="display:flex; justify-content:center"] {
+  gap: 12px;
+
+  span {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+}

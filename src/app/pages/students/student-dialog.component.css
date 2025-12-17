@@ -1,0 +1,134 @@
+:host {
+  --dialog-spacing: 24px;
+  --form-gap: 16px;
+  --border-radius: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--form-gap);
+  padding-top: 8px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+::ng-deep {
+  .student-dialog {
+    .mat-mdc-dialog-title {
+      font-size: 20px !important;
+      font-weight: 600 !important;
+      margin-bottom: var(--dialog-spacing) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .mat-mdc-form-field {
+      width: 100%;
+
+      .mat-mdc-form-field-label {
+        font-size: 14px;
+      }
+
+      .mat-mdc-text-field-wrapper {
+        padding-bottom: 0.5em;
+      }
+    }
+
+    .mat-mdc-dialog-content {
+      padding: 0 var(--dialog-spacing) var(--dialog-spacing) var(--dialog-spacing) !important;
+      max-height: 70vh;
+    }
+
+    .mat-mdc-dialog-actions {
+      padding: 16px var(--dialog-spacing) var(--dialog-spacing) var(--dialog-spacing) !important;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 12px;
+      border-top: 1px solid color-mix(in oklab, var(--on-surface) 10%, transparent);
+      padding-top: var(--dialog-spacing) !important;
+
+      button {
+        text-transform: uppercase;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        padding: 8px 24px !important;
+        min-width: 80px;
+
+        &:disabled {
+          opacity: 0.5;
+        }
+
+        &[color="primary"]:not(:disabled) {
+          box-shadow: 0 2px 8px color-mix(in oklab, var(--app-primary) 30%, transparent);
+
+          &:hover {
+            box-shadow: 0 4px 12px color-mix(in oklab, var(--app-primary) 40%, transparent);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  :host {
+    --dialog-spacing: 16px;
+    --form-gap: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .full {
+    grid-column: 1;
+  }
+
+  ::ng-deep {
+    .student-dialog {
+      .mat-mdc-dialog-title {
+        font-size: 18px !important;
+      }
+
+      .mat-mdc-dialog-content {
+        max-height: 60vh;
+      }
+
+      .mat-mdc-dialog-actions {
+        flex-direction: column;
+        gap: 8px;
+
+        button {
+          width: 100%;
+          padding: 10px 16px !important;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    --dialog-spacing: 12px;
+    --form-gap: 10px;
+  }
+
+  ::ng-deep {
+    .student-dialog {
+      .mat-mdc-dialog-title {
+        font-size: 16px !important;
+      }
+
+      .mat-mdc-form-field {
+        .mat-mdc-form-field-label {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

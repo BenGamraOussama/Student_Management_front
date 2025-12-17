@@ -1,0 +1,28 @@
+<div class="department-dialog">
+  <h2 mat-dialog-title>{{ form.value.idDepartment ? 'Edit Department' : 'Add Department' }}</h2>
+  <mat-dialog-content>
+    <div class="grid" [formGroup]="form">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" required />
+        <mat-error *ngIf="form.get('name')?.hasError('required')">Department name is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Head</mat-label>
+        <input matInput formControlName="head" />
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" (click)="save()" [disabled]="!form.valid">Save</button>
+  </mat-dialog-actions>
+</div>

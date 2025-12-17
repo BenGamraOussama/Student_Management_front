@@ -1,0 +1,156 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+a.mat-mdc-list-item.active {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--app-primary) 30%, transparent), transparent);
+  color: var(--app-primary);
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--app-primary) 20%, transparent);
+}
+
+a.mat-mdc-list-item {
+  border-radius: 8px;
+  margin: 4px 8px;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+a.mat-mdc-list-item:hover {
+  background: color-mix(in oklab, var(--app-primary) 12%, transparent);
+  transform: translateX(2px);
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--app-primary) 15%, transparent);
+}
+
+a.mat-mdc-list-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--app-primary);
+  transform: scaleY(0);
+  transition: transform 0.25s ease;
+}
+
+a.mat-mdc-list-item.active::before {
+  transform: scaleY(1);
+}
+
+mat-sidenav-container, mat-sidenav-content {
+  background: transparent;
+}
+
+.page-container {
+  padding: 24px;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.15), transparent 60%),
+              radial-gradient(1200px 600px at 110% 10%, rgba(34,211,238,.1), transparent 60%),
+              transparent;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+mat-sidenav {
+  box-shadow: 0 12px 32px rgba(0,0,0,.25) !important;
+  backdrop-filter: blur(10px);
+}
+
+.toolbar-actions button.mat-mdc-icon-button {
+  color: #fff;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: scale(1.1);
+    background-color: color-mix(in oklab, var(--app-primary) 20%, transparent);
+  }
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-size: 18px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+  mat-sidenav {
+    width: 240px !important;
+  }
+
+  .page-container {
+    padding: 12px;
+    max-width: 100%;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .toolbar-actions button {
+    width: 40px;
+    height: 40px;
+  }
+
+  a.mat-mdc-list-item {
+    margin: 2px 4px;
+    padding: 8px 12px;
+  }
+
+  a.mat-mdc-list-item span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  mat-toolbar {
+    font-size: 16px;
+    height: 56px;
+  }
+
+  mat-sidenav {
+    width: 200px !important;
+  }
+
+  .page-container {
+    padding: 8px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .toolbar-actions button {
+    width: 36px;
+    height: 36px;
+  }
+
+  a.mat-mdc-list-item {
+    padding: 6px 8px;
+    margin: 2px 4px;
+  }
+
+  a.mat-mdc-list-item .material-icons {
+    font-size: 20px;
+  }
+}

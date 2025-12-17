@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { MatSidenav } from '@angular/material/sidenav';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,10 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'student_management_front';
+  title = 'Student Management';
+  @ViewChild('sidenav') sidenav?: MatSidenav;
+
+  toggleSidenav() {
+    this.sidenav?.toggle();
+  }
 }

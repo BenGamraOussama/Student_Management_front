@@ -1,0 +1,44 @@
+<div class="student-dialog">
+  <h2 mat-dialog-title>{{ form.value.idStudent ? 'Edit Student' : 'Add Student' }}</h2>
+  <mat-dialog-content>
+    <div class="grid" [formGroup]="form">
+      <mat-form-field appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName" required />
+        <mat-error *ngIf="form.get('firstName')?.hasError('required')">First name is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName" required />
+        <mat-error *ngIf="form.get('lastName')?.hasError('required')">Last name is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" required />
+        <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('email')">Please enter a valid email</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" required />
+        <mat-error *ngIf="form.get('phone')?.hasError('required')">Phone is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput [matDatepicker]="dp" formControlName="dateOfBirth" required />
+        <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+        <mat-datepicker #dp></mat-datepicker>
+        <mat-error *ngIf="form.get('dateOfBirth')?.hasError('required')">Date of birth is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Address</mat-label>
+        <textarea matInput rows="2" formControlName="address" required></textarea>
+        <mat-error *ngIf="form.get('address')?.hasError('required')">Address is required</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" (click)="save()" [disabled]="!form.valid">Save</button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,52 @@
+<div class="dashboard-header">
+  <h1>Dashboard</h1>
+  <p class="subtitle">Quick overview of your data</p>
+  <div class="loading-info" *ngIf="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    <div>Loading statistics...</div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <mat-card class="stat-card" appearance="outlined" routerLink="/students">
+    <div class="stat-icon students"><span class="material-icons">people</span></div>
+    <div class="stat-content">
+      <div class="stat-value">{{ loading ? '...' : studentCount }}</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+  </mat-card>
+
+  <mat-card class="stat-card" appearance="outlined" routerLink="/departments">
+    <div class="stat-icon departments"><span class="material-icons">apartment</span></div>
+    <div class="stat-content">
+      <div class="stat-value">{{ loading ? '...' : departmentCount }}</div>
+      <div class="stat-label">Departments</div>
+    </div>
+  </mat-card>
+
+  <mat-card class="stat-card" appearance="outlined" routerLink="/enrollments">
+    <div class="stat-icon enrollments"><span class="material-icons">assignment</span></div>
+    <div class="stat-content">
+      <div class="stat-value">{{ loading ? '...' : enrollmentCount }}</div>
+      <div class="stat-label">Enrollments</div>
+    </div>
+  </mat-card>
+
+  <mat-card class="stat-card" appearance="outlined" routerLink="/enrollments">
+    <div class="stat-icon active"><span class="material-icons">task_alt</span></div>
+    <div class="stat-content">
+      <div class="stat-value">{{ loading ? '...' : activeEnrollments }}</div>
+      <div class="stat-label">Active Enrollments</div>
+    </div>
+  </mat-card>
+</div>
+
+<mat-card class="info-card" appearance="outlined">
+  <mat-card-title>Quick Actions</mat-card-title>
+  <p>Jump directly to management pages:</p>
+  <ul>
+    <li><strong>Students:</strong> View and manage student records.</li>
+    <li><strong>Departments:</strong> Organize and edit departments.</li>
+    <li><strong>Enrollments:</strong> Track enrollment status and details.</li>
+  </ul>
+</mat-card>

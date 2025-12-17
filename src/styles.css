@@ -1,1 +1,396 @@
-/* You can add global styles to this file, and also import other style files */
+/* Angular Material prebuilt theme */
+@import url('@angular/material/prebuilt-themes/indigo-pink.css');
+
+:root,
+body.theme-dark {
+	--app-bg: #0f172a; /* default dark */
+	--app-surface: #111827;
+	--app-surface-2: #0b1220;
+	--app-primary: #6366f1;
+	--app-primary-2: #8b5cf6;
+	--app-accent: #22d3ee;
+	--text-primary: #e5e7eb;
+	--text-muted: rgba(229,231,235,.75);
+	--border-color: rgba(255,255,255,.08);
+	--glass-1: rgba(255,255,255,.06);
+	--glass-2: rgba(255,255,255,.03);
+  /* alias tokens for components */
+  --surface: var(--app-surface);
+  --surface-2: var(--app-surface-2);
+  --on-surface: var(--text-primary);
+}
+
+/* Light theme overrides */
+body.theme-light {
+	--app-bg: #f5f7fb;
+	--app-surface: #ffffff;
+	--app-surface-2: #f3f4f6;
+	--app-primary: #4f46e5;
+	--app-primary-2: #06b6d4;
+	--app-accent: #14b8a6;
+	--text-primary: #0f172a;
+	--text-muted: rgba(15,23,42,.7);
+	--border-color: rgba(15,23,42,.08);
+	--glass-1: rgba(255,255,255,.75);
+	--glass-2: rgba(255,255,255,.55);
+  --surface: var(--app-surface);
+  --surface-2: var(--app-surface-2);
+  --on-surface: var(--text-primary);
+}
+
+html, body {
+	height: 100%;
+}
+body {
+	margin: 0;
+	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+	background: radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--app-primary) 25%, transparent), transparent 60%),
+			   radial-gradient(1200px 600px at 110% 10%, color-mix(in oklab, var(--app-accent) 20%, transparent), transparent 60%),
+			   var(--app-bg) !important;
+	color: var(--text-primary) !important;
+	transition: background .3s ease, color .3s ease;
+}
+
+.mat-toolbar {
+	background: linear-gradient(90deg, var(--app-primary), var(--app-primary-2));
+	color: #fff;
+}
+
+.page-container {
+	padding: 24px;
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	transition: box-shadow .2s ease, border-color .2s ease;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+}
+.card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	border-color: color-mix(in oklab, var(--app-primary) 25%, var(--border-color));
+}
+
+table {
+	width: 100%;
+}
+
+.mat-mdc-form-field {
+	width: 100%;
+}
+
+/* Force Material surfaces to follow theme variables */
+.mat-mdc-card,
+.mat-mdc-dialog-surface,
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  background: var(--surface) !important;
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-dialog-surface .mdc-dialog__content,
+.mat-mdc-dialog-surface .mdc-dialog__title {
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-table {
+  background: var(--surface) !important;
+  color: var(--on-surface) !important;
+  border-collapse: collapse;
+}
+
+/* Table header - clean professional look */
+.mat-mdc-header-row {
+  background: var(--surface-2) !important;
+}
+
+.mat-mdc-header-cell {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Table rows */
+.mat-mdc-row {
+  background: var(--surface) !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.mat-mdc-row:hover {
+  background: color-mix(in oklab, var(--app-primary) 6%, var(--surface)) !important;
+}
+
+.mat-mdc-cell {
+  color: var(--on-surface) !important;
+  padding: 14px 16px !important;
+  font-size: 14px !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Action buttons in table */
+.mat-mdc-cell button[mat-icon-button] {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  transition: background-color 0.15s ease;
+}
+
+.mat-mdc-cell button[mat-icon-button] .material-icons {
+  font-size: 20px;
+}
+
+.mat-mdc-cell button[mat-icon-button][color="primary"]:hover {
+  background: color-mix(in oklab, var(--app-primary) 12%, transparent);
+}
+
+.mat-mdc-cell button[mat-icon-button][color="warn"]:hover {
+  background: color-mix(in oklab, #ef4444 12%, transparent);
+}
+
+/* Force form fields dark */
+.mat-mdc-form-field .mdc-text-field {
+  background: var(--surface-2) !important;
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-form-field .mdc-text-field--outlined {
+  background: var(--surface) !important;
+}
+
+/* Force input text dark */
+.mat-mdc-input-element,
+.mdc-text-field__input {
+  color: var(--on-surface) !important;
+  caret-color: var(--app-primary) !important;
+}
+
+/* Page header styling */
+.header {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px;
+}
+
+.mat-mdc-form-field .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline__trailing,
+.mat-mdc-form-field .mdc-notched-outline__notch {
+  border-color: var(--border-color) !important;
+  background: var(--surface) !important;
+}
+
+.mat-mdc-form-field .mdc-floating-label,
+.mat-mdc-form-field .mdc-text-field__input {
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-form-field .mdc-text-field__input::placeholder {
+  color: var(--text-muted);
+}
+
+.mat-mdc-paginator,
+.mat-mdc-paginator-container {
+  background: var(--surface) !important;
+  color: var(--on-surface) !important;
+  border-top: 1px solid var(--border-color);
+  padding: 4px 8px !important;
+}
+
+.mat-mdc-paginator .mat-mdc-select-trigger,
+.mat-mdc-paginator .mat-mdc-select-value,
+.mat-mdc-paginator .mat-mdc-select-arrow,
+.mat-mdc-paginator .mat-mdc-paginator-range-label,
+.mat-mdc-paginator .mat-mdc-icon-button,
+.mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-paginator .mat-mdc-icon-button:hover {
+  background: color-mix(in oklab, var(--app-primary) 15%, transparent) !important;
+}
+
+/* Fix paginator select display */
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select {
+  width: auto !important;
+}
+
+.mat-mdc-paginator .mat-mdc-select {
+  display: inline-flex !important;
+  width: auto !important;
+}
+
+.mat-mdc-paginator .mat-mdc-select-trigger {
+  background: var(--surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 4px 8px;
+  min-width: 56px;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.mat-mdc-paginator .mat-mdc-select-value {
+  display: inline-flex !important;
+  align-items: center;
+  max-width: none !important;
+  width: auto !important;
+}
+
+.mat-mdc-paginator .mat-mdc-select-value-text {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: var(--on-surface) !important;
+  -webkit-text-fill-color: var(--on-surface) !important;
+  font-size: 14px !important;
+}
+
+.mat-mdc-paginator .mat-mdc-select-value-text span,
+.mat-mdc-paginator .mat-mdc-select-value-text .mat-mdc-select-min-line {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: var(--on-surface) !important;
+  -webkit-text-fill-color: var(--on-surface) !important;
+}
+
+.mat-mdc-paginator .mat-mdc-form-field-infix {
+  display: flex !important;
+  align-items: center;
+  min-height: auto !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+
+.mat-mdc-paginator .mdc-text-field {
+  padding: 0 !important;
+}
+
+.mat-mdc-paginator .mat-mdc-select-panel {
+  background: var(--surface) !important;
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-paginator .mat-mdc-option {
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-paginator .mat-mdc-option.mdc-list-item--selected {
+  background: color-mix(in oklab, var(--app-primary) 15%, transparent) !important;
+}
+
+.mat-mdc-paginator .mdc-notched-outline__leading,
+.mat-mdc-paginator .mdc-notched-outline__trailing,
+.mat-mdc-paginator .mdc-notched-outline__notch {
+  border-color: var(--border-color) !important;
+}
+
+.mat-mdc-outlined-button:not(:disabled) {
+  color: var(--on-surface);
+}
+
+/* Subtle scrollbar for desktop */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, var(--app-primary) 50%, transparent) transparent;
+}
+::-webkit-scrollbar {
+	height: 10px;
+	width: 10px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: color-mix(in oklab, var(--app-primary) 50%, transparent);
+	border-radius: 8px;
+}
+
+/* Snackbar theming */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  background: var(--app-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  color: var(--text-primary);
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 12px;
+  }
+
+  .card {
+    border-radius: 12px;
+  }
+
+  /* Make tables scrollable horizontally */
+  .mat-mdc-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Stack table for better mobile UX */
+  table {
+    font-size: 14px;
+  }
+
+  .mat-mdc-header-row,
+  .mat-mdc-row {
+    min-width: 600px;
+  }
+
+  /* Reduce dialog width on mobile */
+  .mat-mdc-dialog-container {
+    max-width: 95vw !important;
+  }
+
+  /* Stack form fields */
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Adjust button sizes */
+  .mat-mdc-button,
+  .mat-mdc-raised-button {
+    min-width: auto;
+    padding: 0 12px;
+  }
+
+  /* Toolbar buttons */
+  .toolbar-actions button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .page-container {
+    padding: 8px;
+  }
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding: 8px 4px !important;
+    font-size: 13px;
+  }
+
+  .mat-mdc-icon-button {
+    width: 36px;
+    height: 36px;
+  }
+}
